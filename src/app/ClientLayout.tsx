@@ -3,14 +3,14 @@
 import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider } from "@mui/material/styles";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import {
-  createNovaMuiTheme,
-  LoadingCover,
-} from "@wandelbots/wandelbots-js-react-components/core";
-import { Suspense, useEffect, useState } from "react";
+import { createNovaMuiTheme } from "@wandelbots/mui";
+import { useEffect, useState } from "react";
 import { env as runtimeEnv } from "@/runtimeEnv.ts";
 
 const queryClient = new QueryClient();
+
+// The theme of the design system: colors, fonts and the look of all MUI parts
+const theme = createNovaMuiTheme();
 
 /**
  * Marks a transition from server to browser rendering.
@@ -28,13 +28,9 @@ export function ClientLayout({
   useEffect(() => {
     if (!isBrowser) {
       setIsBrowser(true);
-
-      console.log("Runtime ENV from server:\n  ", env);
       Object.assign(runtimeEnv, env);
     }
   }, [isBrowser, env]);
-
-  const theme = createNovaMuiTheme({});
 
   return (
     <ThemeProvider theme={theme}>
