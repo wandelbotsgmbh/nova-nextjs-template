@@ -4,7 +4,7 @@ const nextConfig: NextConfig = {
   output: "standalone",
 
   // `next dev` writes no rules of its own into AGENTS.md, and asks no AI agent
-  // to update Next.js: the update bot of the repo does that
+  // to update Next.js
   agentRules: false,
   experimental: { agentUpgrade: false },
 
