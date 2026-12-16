@@ -3,6 +3,11 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   output: "standalone",
 
+  // `next dev` writes no rules of its own into AGENTS.md, and asks no AI agent
+  // to update Next.js: the update bot of the repo does that
+  agentRules: false,
+  experimental: { agentUpgrade: false },
+
   // Workaround for hosting under a subpath as required for
   // deployment on NOVA OS cells
   //

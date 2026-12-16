@@ -1,3 +1,10 @@
-# If you update this here, make sure to update the version in the Dockerfile
-# and the @types/node package as well
-useNodeVersion: 24.12.0
+# pnpm waits one day before it installs a new version of a package. Our own
+# packages can be installed on the day of their release.
+minimumReleaseAgeExclude:
+  - "@wandelbots/*"
+
+# Packages that want to run a script after the installation. None of them
+# needs it here.
+allowBuilds:
+  browser-tabs-lock: false
+  sharp: false
