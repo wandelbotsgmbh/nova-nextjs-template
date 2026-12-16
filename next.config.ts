@@ -35,6 +35,24 @@ const nextConfig: NextConfig = {
       : [];
   },
 
+  // In development, the browser sends its NOVA calls to the dev server, which
+  // forwards them to the instance, the WebSockets too. A cloud instance does
+  // not accept all calls directly from a browser.
+  async rewrites() {
+    const instanceUrl = process.env.NOVA_DEV_INSTANCE_URL;
+    return process.env.NODE_ENV === "development" && instanceUrl
+      ? {
+          fallback: [
+            {
+              source: "/api/:path*",
+              destination: `${instanceUrl}/api/:path*`,
+              basePath: false,
+            },
+          ],
+        }
+      : [];
+  },
+
   typescript: {
     // Type errors should be checked as a separate build step to nextjs
     // using `pnpm run tsc`
